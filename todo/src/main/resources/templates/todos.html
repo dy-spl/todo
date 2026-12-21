@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TODO管理アプリ</title>
+	
+	<form th:action="@{/logout}" method="post">
+	    <button type="submit">ログアウト</button>
+	</form>
+
+	
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            background: #f5f6fa;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .add-button {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+        }
+
+        .completed {
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        button {
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>TODO管理アプリ</h1>
+
+    <p>タスクを管理しましょう。</p>
+
+    <a th:href="@{/todos/new}" class="add-button">
+        ＋ TODOを追加
+    </a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>タスク名</th>
+                <th>詳細</th>
+                <th>期限</th>
+                <th>状態</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="todo : ${todos}">
+                <td th:text="${todo.id}"></td>
+
+                <td th:text="${todo.title}"
+                    th:classappend="${todo.completed} ? 'completed' : ''">
+                </td>
+
+                <td th:text="${todo.description}"></td>
+
+                <td th:text="${todo.dueDate}"></td>
+
+                <td>
+                    <span th:if="${todo.completed}">完了</span>
+                    <span th:unless="${todo.completed}">未完了</span>
+                </td>
+
+                <td>
+                    <div class="actions">
+
+                        <form th:action="@{/todos/{id}/toggle(id=${todo.id})}"
+                              method="post">
+                            <button type="submit">
+                                切替
+                            </button>
+                        </form>
+
+                        <a th:href="@{/todos/{id}/edit(id=${todo.id})}">
+                            編集
+                        </a>
+
+                        <form th:action="@{/todos/{id}/delete(id=${todo.id})}"
+                              method="post">
+                            <button type="submit"
+                                    onclick="return confirm('削除しますか？')">
+                                削除
+                            </button>
+                        </form>
+
+                    </div>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(todos)}">
+                <td colspan="6">TODOはまだ登録されていません。</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

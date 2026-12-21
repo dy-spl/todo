@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TODO登録・編集</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f6fa;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>TODO登録・編集</h1>
+
+    <form th:action="${todo.id == null}
+            ? @{/todos}
+            : @{/todos/{id}(id=${todo.id})}"
+          th:object="${todo}"
+          method="post">
+
+        <label>タスク名</label>
+
+        <input type="text" th:field="*{title}"
+               placeholder="例：Spring Bootの勉強">
+
+        <div class="error"
+             th:if="${#fields.hasErrors('title')}"
+             th:errors="*{title}">
+        </div>
+
+        <label>詳細</label>
+
+        <textarea th:field="*{description}"
+                  rows="4"
+                  placeholder="タスクの詳細を入力してください">
+        </textarea>
+
+        <label>期限</label>
+
+        <input type="date" th:field="*{dueDate}">
+
+        <div>
+            <button type="submit">保存</button>
+            <a th:href="@{/todos}">戻る</a>
+        </div>
+
+		<input type="hidden" th:field="*{completed}">
+		
+    </form>
+
+</body>
+</html>
